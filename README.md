@@ -27,3 +27,15 @@ bash <(curl -s https://raw.githubusercontent.com/Salarvand-Education/Unbound/mai
 
 
 ### 3. Restart the Unbound service to apply changes.
+
+
+## DNS changes and how to undo them
+
+The installer stops `systemd-resolved`, points `/etc/resolv.conf` at Unbound and locks the file with `chattr +i`, so other tools cannot overwrite it. The original file is saved as `/etc/resolv.conf.before-unbound`.
+
+Menu option 4 (uninstall) unlocks the file and turns `systemd-resolved` back on. To undo by hand:
+
+```bash
+sudo chattr -i /etc/resolv.conf
+sudo cp /etc/resolv.conf.before-unbound /etc/resolv.conf
+```

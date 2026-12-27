@@ -153,6 +153,11 @@ configure_dns() {
         sudo chattr -i "$RESOLV_PATH" || { print_message "$RED" "Failed to remove immutable flag from $RESOLV_PATH."; log_message "Failed to remove immutable flag from $RESOLV_PATH."; exit 1; }
     fi
 
+    # Keep the original DNS settings for manual recovery
+    if [ -e "$RESOLV_PATH" ] && [ ! -e "${RESOLV_PATH}.before-unbound" ]; then
+        sudo cp -L "$RESOLV_PATH" "${RESOLV_PATH}.before-unbound" || print_message "$RED" "Could not back up $RESOLV_PATH."
+    fi
+
     # Remove existing resolv.conf
     sudo rm -f "$RESOLV_PATH" || { print_message "$RED" "Failed to remove $RESOLV_PATH."; log_message "Failed to remove $RESOLV_PATH."; exit 1; }
 
